@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>行李清单</title>
+    <link rel="stylesheet" href="./packing-checklist.css" />
+  </head>
+  <body>
+    <main class="pc-shell">
+      <header class="pc-header">
+        <button class="pc-back" type="button" id="pcBack" aria-label="返回">
+          ‹
+        </button>
+        <div class="pc-head-text">
+          <h1 class="pc-title">行李清单</h1>
+          <div class="pc-sub">行李检查清单</div>
+          <div class="pc-tagline" id="pcTagline"></div>
+          <div class="pc-progress" aria-live="polite">
+            已完成 <b id="pcDone">0</b> / 总数 <b id="pcTotal">0</b> 项
+          </div>
+        </div>
+        <div class="pc-top-actions">
+          <button class="pc-top-btn" type="button" id="pcCancelAll">全部取消</button>
+          <button class="pc-top-btn" type="button" id="pcReset">清单重置</button>
+        </div>
+      </header>
+
+      <section class="pc-groups" id="pcGroups"></section>
+
+      <section class="pc-contacts" id="pcContacts"></section>
+
+      <section class="pc-notes">
+        <div class="pc-notes-title">注意事项</div>
+        <div class="pc-notes-body">
+          <p>入境时使用的重要文件建议随身携带，不要托运。</p>
+          <p>行李牌上请写清楚姓名、邮箱和联系电话。</p>
+          <p>药品最好保留包装盒和说明书，处方药建议携带医生处方。</p>
+          <p>电器请确认电压和插头标准是否适配目的地国家。</p>
+          <p>不同国家对食品、药品、动植物制品入境要求不同，请提前确认。</p>
+        </div>
+      </section>
+
+      <div class="pc-fab-group" aria-hidden="true">
+        <button class="pc-fab" type="button" id="pcShare">转发</button>
+        <button class="pc-fab" type="button" id="pcPoster">生成海报</button>
+      </div>
+    </main>
+
+    <script src="./packing-checklist.js"></script>
+  </body>
+</html>
+
