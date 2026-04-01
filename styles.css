@@ -522,61 +522,61 @@ input:focus-visible {
   padding: 0;
 }
 
-/* 2 行 × 4 列（与裁剪后图 1024×372 对齐；竖向比例按 508→372 缩放） */
+/* 2×4 热区（与整图 quick-grid-home.png 1024×530 一致；顶部含分页点，以下为两排图标+文案） */
 .hs-ai {
   left: 2%;
-  top: 8.2%;
+  top: 11%;
   width: 21%;
-  height: 54.6%;
+  height: 35%;
 }
 
 .hs-school {
   left: 26.5%;
-  top: 8.2%;
+  top: 11%;
   width: 21%;
-  height: 54.6%;
+  height: 35%;
 }
 
 .hs-case {
   left: 51%;
-  top: 8.2%;
+  top: 11%;
   width: 21%;
-  height: 54.6%;
+  height: 35%;
 }
 
 .hs-product {
   left: 75%;
-  top: 8.2%;
+  top: 11%;
   width: 21%;
-  height: 54.6%;
+  height: 35%;
 }
 
 .hs-boost {
   left: 2%;
-  top: 73.8%;
+  top: 49%;
   width: 21%;
-  height: 26.3%;
+  height: 35%;
 }
 
 .hs-calc {
   left: 26.5%;
-  top: 73.8%;
+  top: 49%;
   width: 21%;
-  height: 26.3%;
+  height: 35%;
 }
 
 .hs-team {
   left: 51%;
-  top: 73.8%;
+  top: 49%;
   width: 21%;
-  height: 26.3%;
+  height: 35%;
 }
 
 .hs-free {
   left: 75%;
-  top: 73.8%;
+  top: 49%;
   width: 21%;
-  height: 26.3%;
+  height: 35%;
 }
 
 .trust-row {
