@@ -29,3 +29,8 @@ coverage/
 # Cursor local config/skills (usually not needed in repo)
 .cursor/
 
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
