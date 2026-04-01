@@ -1,22 +1,85 @@
 const bannerData = [0, 1, 2];
-const feedData = {
-  英: [
-    { title: "英国商科申请怎么选校？", desc: "G5、王爱曼华梯队定位与风险分散" },
-    { title: "英国一年制硕士值不值得读？", desc: "就业回报率与读博路径对比" },
-  ],
-  美: [
-    { title: "美国 CS 申请背景提升路线", desc: "科研/实习组合拳，提升竞争力" },
-    { title: "美研申请季时间规划模板", desc: "标化、文书、推荐信节奏拆解" },
-  ],
-  澳: [
-    { title: "澳洲八大申请难度排名", desc: "不同 GPA 区间的冲刺建议" },
-    { title: "澳洲留学预算一览", desc: "学费+生活费+奖学金策略" },
-  ],
-  港新: [
-    { title: "港新商科最热项目盘点", desc: "NUS/NTU/HKU 申请门槛变化" },
-    { title: "港新理工科录取趋势", desc: "背景优先级和软背景打法" },
-  ],
-};
+/** 首页 · 留学热点（缩略图见 assets/hotspot/*.jpg，可直接替换同名文件；点击跳转各校/官方信息页） */
+const hotspotNewsData = [
+  {
+    title: "【最新】2026爱丁堡大学商学院申请截止时间更新",
+    tags: ["英国留学", "爱丁堡大学"],
+    views: "875",
+    date: "04-24",
+    thumbImg: "./assets/hotspot/edinburgh.jpg?v=real",
+    link: "https://www.business-school.ed.ac.uk/masters",
+  },
+  {
+    title: "2026英国硕士申请时间线公布！这些学校已经提前截止",
+    tags: ["英国留学"],
+    views: "1.2K",
+    date: "04-23",
+    thumbImg: "./assets/hotspot/uk-masters.jpg",
+    link: "https://www.ucas.com/postgraduate",
+  },
+  {
+    title: "【好就业】好就业的专业有哪些？招生官亲自讲清楚",
+    tags: ["英国留学", "诺丁汉大学"],
+    views: "921",
+    date: "04-22",
+    thumbImg: "./assets/hotspot/nottingham.jpg?v=real",
+    thumbPos: "center center",
+    link: "https://www.nottingham.ac.uk/studywithus/international-applicants/index.aspx",
+  },
+  {
+    title: "利兹大学2026Fall热门专业盘点，这几个方向竞争最激烈",
+    tags: ["英国", "利兹大学"],
+    views: "643",
+    date: "04-21",
+    thumbImg: "./assets/hotspot/leeds.jpg?v=real",
+    thumbPos: "62% 38%",
+    link: "https://www.leeds.ac.uk/masters",
+  },
+  {
+    title: "新加坡国立大学新增专业解析，就业导向明显",
+    tags: ["新加坡留学"],
+    views: "505",
+    date: "04-20",
+    thumbImg: "./assets/hotspot/nus.jpg?v=real",
+    thumbPos: "center 44%",
+    link: "https://masters.nus.edu.sg/",
+  },
+];
+
+const hotspotTipsData = [
+  {
+    title: "普通家庭留学避坑：预算与保证金怎么准备才不踩雷",
+    tags: ["避坑", "资金证明"],
+    views: "3.4K",
+    date: "04-18",
+    thumb: "linear-gradient(145deg,#f0c14d 0%,#ffe9a8 50%,#fff6dc 100%)",
+    link: "https://www.gov.uk/student-visa/money",
+  },
+  {
+    title: "文书里千万别写的 5 类套话，招生官一眼识别",
+    tags: ["避坑", "文书"],
+    views: "2.8K",
+    date: "04-15",
+    thumb: "linear-gradient(145deg,#e8a87c 0%,#f5d4c4 50%,#fdf0ea 100%)",
+    link: "https://www.ucas.com/understanding-university/personal-statement",
+  },
+  {
+    title: "选校只看排名？梯度与风险分散一次讲清",
+    tags: ["避坑", "选校"],
+    views: "2.1K",
+    date: "04-10",
+    thumb: "linear-gradient(145deg,#9db4c8 0%,#d4e3ed 50%,#f2f7fa 100%)",
+    link: "https://www.topuniversities.com/university-rankings",
+  },
+  {
+    title: "语言成绩晚交是否影响审理：英国/港新差异说明",
+    tags: ["避坑", "语言成绩"],
+    views: "1.6K",
+    date: "04-08",
+    thumb: "linear-gradient(145deg,#88b8a8 0%,#c5e0d6 50%,#eef7f3 100%)",
+    link: "https://www.ielts.org/",
+  },
+];
 const countryCopy = {
   uk: {
     name: "英国留学",
@@ -191,33 +254,60 @@ dots.addEventListener("click", (event) => {
 
 // country entrance now shows all 6 cards in one page
 
-const countryTabs = document.getElementById("countryTabs");
-const feedList = document.getElementById("feedList");
+const hotspotFeedList = document.getElementById("hotspotFeedList");
+const hotspotTabs = document.getElementById("hotspotTabs");
 
-function renderFeed(country) {
-  if (!feedList) return;
-  feedList.innerHTML = feedData[country]
-    .map(
-      (item) => `
-      <article class="feed-item">
-        <h4>${item.title}</h4>
-        <p>${item.desc}</p>
-      </article>
-    `
-    )
-    .join("");
+const eyeSvg = `<svg class="hotspot-eye" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5c-5 0-9 5-9 7s4 7 9 7 9-5 9-7-4-7-9-7zm0 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>`;
+
+function hotspotThumbHtml(item) {
+  if (item.thumbImg) {
+    const pos = item.thumbPos != null ? item.thumbPos : "center 42%";
+    return `<div class="hotspot-thumb hotspot-thumb--photo" role="presentation">
+      <img src="${item.thumbImg}" alt="" loading="lazy" decoding="async" style="object-position:${pos}" />
+    </div>`;
+  }
+  return `<div class="hotspot-thumb" style="background:${item.thumb}" role="presentation"></div>`;
 }
 
-if (countryTabs) {
-  countryTabs.addEventListener("click", (event) => {
-    const target = event.target;
-    if (target.tagName !== "BUTTON") return;
-    [...countryTabs.querySelectorAll("button")].forEach((btn) => btn.classList.remove("active"));
-    target.classList.add("active");
-    renderFeed(target.dataset.country);
-  });
+function hotspotRowHtml(item) {
+  const label = item.title.replace(/"/g, "&quot;");
+  const inner = `
+        ${hotspotThumbHtml(item)}
+        <div class="hotspot-main">
+          <h4 class="hotspot-item-title">${item.title}</h4>
+          <div class="hotspot-tags">
+            ${item.tags.map((t) => `<span class="hotspot-tag">${t}</span>`).join("")}
+          </div>
+        </div>
+        <div class="hotspot-meta">
+          <span class="hotspot-views">${eyeSvg}<span>${item.views}</span></span>
+          <span class="hotspot-date">${item.date}</span>
+        </div>`;
+  if (item.link) {
+    return `<a class="hotspot-item hotspot-item--link" href="${item.link}" target="_blank" rel="noopener noreferrer" aria-label="${label}（新窗口打开）">${inner}</a>`;
+  }
+  return `<article class="hotspot-item">${inner}</article>`;
+}
 
-  renderFeed("英");
+function renderHotspotList(tab) {
+  if (!hotspotFeedList) return;
+  const list = tab === "tips" ? hotspotTipsData : hotspotNewsData;
+  hotspotFeedList.innerHTML = list.map((item) => hotspotRowHtml(item)).join("");
+}
+
+if (hotspotTabs && hotspotFeedList) {
+  hotspotTabs.addEventListener("click", (event) => {
+    const btn = event.target.closest("button[data-hotspot-tab]");
+    if (!btn) return;
+    const tab = btn.dataset.hotspotTab;
+    [...hotspotTabs.querySelectorAll("button[data-hotspot-tab]")].forEach((b) => {
+      const on = b === btn;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    renderHotspotList(tab);
+  });
+  renderHotspotList("news");
 }
 
 const schoolList = document.getElementById("schoolList");

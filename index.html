@@ -52,7 +52,6 @@
               <a href="#" class="banner-link" data-open-packing="true" aria-label="留学生行李清单">
                 <img src="./assets/banner-baggage.png" alt="留学生行李清单" />
               </a>
-              <div class="packing-banner-label">留学生行李清单</div>
             </article>
           </div>
           <div class="dots" id="bannerDots"></div>
@@ -61,7 +60,14 @@
         <section class="section-card">
           <div class="quick-grid-illust">
             <div class="quick-grid-inner">
-              <img src="./assets/quick-grid-illust.png" alt="功能入口" class="quick-grid-illust-img" />
+              <img
+                src="./assets/quick-grid-home.png?v=372"
+                alt="功能入口"
+                class="quick-grid-illust-img"
+                width="1024"
+                height="372"
+                decoding="async"
+              />
               <!-- 透明点击区域，位置大致覆盖 8 个图标 -->
               <button class="quick-hotspot hs-ai" data-open-form="true" aria-label="AI选校"></button>
               <button class="quick-hotspot hs-school" data-page-link="school" aria-label="院校库"></button>
@@ -87,35 +93,21 @@
           </div>
         </section>
 
-        <section class="section-card split">
-          <article class="mini-illustration large">
-            <p class="pill">预约钟</p>
-            <h4>普通家庭<br />留学避坑指南</h4>
-            <span class="doodle">✦ ✧</span>
-          </article>
-          <div class="stack">
-            <article class="mini-illustration small blue">
-              <h5>留学全套服务</h5>
-              <p>专业顾问协助申请</p>
-            </article>
-            <article class="mini-illustration small warm">
-              <h5>本周推荐</h5>
-              <p>NUS 教授科研项目</p>
-            </article>
+        <section class="section-card hotspot-section" aria-labelledby="hotspotHeading">
+          <div class="hotspot-header">
+            <span class="hotspot-sparkle hotspot-sparkle--yl" aria-hidden="true">✦</span>
+            <h3 id="hotspotHeading" class="hotspot-title">留学热点</h3>
+            <span class="hotspot-sparkle hotspot-sparkle--bl" aria-hidden="true">✦</span>
           </div>
-        </section>
-
-        <section class="section-card">
-          <div class="section-title">
-            <h3>热门榜单</h3>
-            <div class="tag-tabs" id="countryTabs">
-              <button class="active" data-country="英">英</button>
-              <button data-country="美">美</button>
-              <button data-country="澳">澳</button>
-              <button data-country="港新">港新</button>
-            </div>
+          <div class="hotspot-tabs" id="hotspotTabs" role="tablist">
+            <button type="button" class="hotspot-tab active" role="tab" aria-selected="true" data-hotspot-tab="news">
+              最新资讯
+            </button>
+            <button type="button" class="hotspot-tab" role="tab" aria-selected="false" data-hotspot-tab="tips">
+              避坑合集
+            </button>
           </div>
-          <div class="feed-list" id="feedList"></div>
+          <div class="hotspot-list" id="hotspotFeedList" role="tabpanel"></div>
         </section>
       </section>
 
@@ -224,7 +216,14 @@
       <button class="floating-dot" id="openForm" aria-label="AI选校免费测评">AI选校免费测评</button>
 
       <nav class="bottom-nav" id="bottomNav">
-        <img class="bottom-nav-image" src="./assets/bottom-nav-five.png" alt="底部导航" />
+        <img
+          class="bottom-nav-image"
+          src="./assets/bottom-nav-five.png?v=20260401"
+          alt="底部导航"
+          width="1024"
+          height="210"
+          decoding="async"
+        />
         <button class="bottom-nav-hotspot bnh-home" data-target="home" aria-label="首页"></button>
         <button class="bottom-nav-hotspot bnh-school" data-target="school" aria-label="院校库"></button>
         <button class="bottom-nav-hotspot bnh-apply" data-open-form="true" aria-label="申请"></button>
